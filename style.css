@@ -1,0 +1,288 @@
+*{
+    margin:0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+
+body{
+    background-image: linear-gradient(to right, #ffe4c4, #9acd32);
+    text-align: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+h1, 
+h2{
+    margin-bottom: 20px;
+}
+
+section{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #deb887;
+    border: 3px solid #d2691e;
+    border-radius: 30px;
+    padding: 30px;
+    margin: 50px;
+}
+
+.itemBlue{
+    color: #ffff00;
+    font-size: 20px;
+    font-weight: 700;
+    width: 100px;
+    height: 100px;
+    background-color: blue;
+    border-radius: 20px 40px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin: 0px 20px;
+}
+
+.itemPurple{
+    color: #ffff00;
+    font-size: 20px;
+    font-weight: 700;
+    width: 100px;
+    height: 100px;
+    background-color: purple;
+    border-radius: 20px 40px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin: 0px 20px;
+}
+
+.itemGreen{
+    color: #ffff00;
+    font-size: 20px;
+    font-weight: 700;
+    width: 100px;
+    height: 100px;
+    background-color: green;
+    border-radius: 20px 40px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin: 0px 20px;
+}
+
+.transition{
+    transition: background-color 0.5s;
+}
+
+.transition:hover{
+    background-color: red;
+
+}
+
+.transitionSize{
+    transition: transform 1s;
+}
+
+.transitionSize:hover{
+    transform: scale(1.5);
+}
+
+.transitionRotate{
+    transition: transform 0.5s;
+}
+
+.transitionRotate:hover{
+    transform: rotatez(360deg);
+}
+
+.transitionDelay{
+    transition: width 1s 0.5s, height 1s; /*SINTAXE FICA ==> transition: propriedade tempo delay (Tudo isso em segundos ou em milisegundos)*/
+}
+
+.transitionDelay:hover{
+    width: 200px;
+    height: 200px;
+}
+
+.trasitionCheckBox{
+    width: 50px;
+    height: 50px;
+    margin-right: 50px;
+    transition: transform 0.5s;
+}
+
+.trasitionCheckBox:checked{
+    transform: rotateY(360deg);
+}
+
+.trasitionRadio{
+    width: 50px;
+    height: 50px;
+    margin-right: 50px;
+    transition: transform 0.5s;
+}
+
+.trasitionRadio:checked{
+    transform: scale(2);
+}
+
+.trasitionText{
+    width: 100%;
+    height: 50px;
+    font-size: 30px;
+    text-align: center;
+    transition: transform 1s;
+}
+
+.trasitionText:focus{
+    transform: scale(0.5) scaleX(0.7) rotateZ(360deg);
+}
+
+.animationFade{
+    animation: fadeIn 4s linear; /*Sintaxe ==> animation: nome da animação tempo Tipo de aceleração*/
+}
+
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+}
+
+.animationFadeOut{
+    animation: fadeIn 4s linear;
+    animation-direction: reverse;
+}
+
+.animationFadeInOut{
+    animation: fadeInOut infinite 4s ;
+}
+@keyframes fadeInOut{
+    0%{
+        opacity: 0;
+    }
+    25%{
+        opacity: 0.25;
+    }
+    50%{
+        opacity: 0.5;
+    }
+    75%{
+        opacity: 0.75;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+
+.animationSpinner{
+    animation: rotate 4s linear infinite;
+}
+
+.animationEase{
+    animation: rotate 4s ease infinite;
+}
+
+.animationEaseOut{
+    animation: rotate 4s ease-out infinite;
+}
+
+@keyframes rotate{
+    from{
+        transform: rotateZ(0deg);
+    }
+    to{
+        transform: rotateZ(360deg);
+    }
+}
+
+.positionBox{
+    background-color: aqua;
+    border-radius: 30px;
+    width: 90%;
+    height: 300px;
+    position: relative;
+}
+
+.animationPosition{
+    position: relative;
+    animation: position 4s linear infinite;
+    animation-direction: alternate;
+}
+
+@keyframes position {
+    0%{
+        top: 0px;
+        left: 0px;
+    }
+    25%{
+        top: 0px;
+        left: calc(100% - 100px);
+    }
+    50%{
+        top: calc(100% - 100px);
+        left: calc(100% - 100px);
+    }
+    75%{
+        top: calc(100% - 100px);
+        left: 0px;
+    }
+    100%{
+        top: 0px;
+        left: 0px;
+    }
+}
+
+.animationContent::after{
+    content: "";
+    animation: promocao 4s infinite;    
+}
+
+@keyframes promocao{
+    0%{
+        content: "PROMOÇÃO";
+    }
+    50%{
+        content: "SÓ HOJE";
+    }
+    100%{
+        content: "FRETE GRÁTIS";
+    }
+}
+
+.conteiner{
+    width: 300px;
+    height: 300px;
+    position: relative;
+}
+
+.clock,
+.hours,
+.minutes{
+    width: 200px;
+    height: 200px;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.hours{
+    animation: girarPonteiro 720s linear infinite;
+}
+
+.minutes{
+    animation: girarPonteiro 60s linear infinite;
+}
+
+@keyframes girarPonteiro{
+    from{
+        transform: rotateZ(0deg);
+    }
+    to{
+        transform: rotateZ(360deg);
+    }
+    
+}
